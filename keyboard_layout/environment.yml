@@ -1,0 +1,18 @@
+# conda env create -f environment.yml && conda activate bops
+# Native arm64 Python: the PyPI torch wheels for macOS arm64 include the MPS
+# (Apple GPU) backend. Python 3.12 is supported by PyTorch, BoTorch and the
+# recent MATLAB Engine API releases (check the MATLAB release in use).
+name: bops
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - pip
+  - pip:
+      - torch
+      - gpytorch
+      - botorch
+      # BOPS-T only, same release as the installed MATLAB, e.g.
+      # - matlabengine==25.1.*   (R2025a)

@@ -23,6 +23,11 @@ We provided three real-world benchmarks to drive future research on this importa
 3. Heterogeneous Manycore Design 
 	- There is a dataset file named 'hmd_dataset.pkl' containing around 15K points
 	- hmd_dataset.pkl contains a dictionary with two keys 'points' (permutations) and 'vals' (objective values) 
+
+4. Keyboard Layout (QAPLIB bur26a)
+	- The code is in the keyboard_layout directory: keyboard_mallows.py (BOPS-H) and keyboard_kendall.py (BOPS-T)
+	- Outputs are CSV files per run, converted to the R results structure by bops_to_rds.R
+	- See keyboard_layout/README.md
   
 
 ### Source code
