@@ -29,8 +29,10 @@ The last line must print `arm64` and, for the Apple GPU, `True`.
 
 ## Runs
 
-Defaults reproduce the R design: 20 runs, initial design of 20 keyboards,
-180 iterations (200 evaluations), so `cost` has 181 values per run, as in R.
+Defaults: 20 runs, initial design of 100 keyboards, 100 iterations (200
+evaluations), so `cost` has 101 values per run. The R experiment uses 20
+initial keyboards and 180 iterations (181 values): `--n_init 20
+--iterations 180` reproduces its design.
 
 ```bash
 cd keyboard_layout
@@ -48,7 +50,7 @@ command). BOPS-H: `--device cpu|mps|auto`, `--dtype`, `--restarts` (11),
 
 ## Same initial designs as R
 
-By default each run starts from 20 uniform random keyboards (as BOPS). To
+By default each run starts from 100 uniform random keyboards (as BOPS). To
 start from the R designs (`inits`: 5 random centres + 3 Mallows neighbours
 each), export them in `keyboard-experiment.R`, after `inits` is created:
 
@@ -59,7 +61,9 @@ inits_df <- do.call(rbind, lapply(seq_along(inits), function(k)
 write.csv(inits_df, "inits.csv", row.names = FALSE)
 ```
 
-and run with `--init_file /path/to/inits.csv --label BOPS-H-Rinit`. The
+and run with `--init_file /path/to/inits.csv --iterations 180 --label BOPS-H-Rinit`
+(the design size then comes from the file, 20 per run, and `--n_init` is
+ignored). The
 `cost` column is checked against the Python cost of each keyboard; run k of
 BOPS then starts from the same design as run k in R (iteration 0 equal).
 
@@ -86,8 +90,9 @@ bops <- readRDS("/Users/jsaez/GitHub Projects/BOPSKeyboardLayout/keyboard_layout
 plot_gap(c(results_ei, bops), "bops_vs_ei.png", legend_title = "Method")
 ```
 
-`plot_gap` needs the same number of iterations in every entry (181 values
-with the defaults).
+`plot_gap` needs the same number of iterations in every entry: the defaults
+give 101 values per run and the R results 181, so combining them with R
+needs BOPS runs with `--iterations 180` (or R results with 100 iterations).
 
 ## Relation to the R model
 

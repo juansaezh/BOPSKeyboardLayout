@@ -231,10 +231,11 @@ def parse_runs(spec):
 def add_common_args(parser, default_label):
     parser.add_argument("--runs", default="1-20",
                         help="runs to do, 1-based as in R: '1-20', '1,3,5-7' (default 1-20)")
-    parser.add_argument("--iterations", type=int, default=180,
-                        help="BO iterations after the initial design (default 180, as R)")
-    parser.add_argument("--n_init", type=int, default=20,
-                        help="size of the random initial design (default 20; ignored with --init_file)")
+    parser.add_argument("--iterations", type=int, default=100,
+                        help="BO iterations after the initial design (default 100; R uses 180)")
+    parser.add_argument("--n_init", type=int, default=100,
+                        help="size of the random initial design (default 100; R uses 20; "
+                             "ignored with --init_file)")
     parser.add_argument("--init_file", default=None,
                         help="CSV of initial designs exported from R (columns run, cost, p1..p26)")
     parser.add_argument("--seed", type=int, default=2026,
